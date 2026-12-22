@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Family Budget for Pi</title>
+<style>body{font-family:system-ui;max-width:760px;margin:40px auto;padding:0 20px;line-height:1.55}label{display:block;margin:12px 0 4px;font-weight:600}input{width:100%;padding:10px;box-sizing:border-box}button{padding:12px 20px;margin-top:16px;cursor:pointer}pre{background:#111;color:#eee;padding:16px;overflow:auto}</style></head>
+<body><img src="logo.svg" alt="Family Budget logo" width="72">
+<h1>Family Budget for Pi</h1>
+<p>A simple household budget planner for Pi's identity-verified community: set monthly income, split it across essentials, savings and fun, and see what is left — in plain language, on any phone. Pi Sign-in and Pi payments integrate through the Developer Web Console; this local prototype runs the planner itself with no account and no tracking.</p>
+<label>Monthly income</label><input id="income" type="number" value="8000">
+<label>Essentials %</label><input id="ess" type="number" value="50">
+<label>Savings %</label><input id="sav" type="number" value="30">
+<button id="go">Build my budget</button>
+<pre id="out"></pre>
+<p><a href="privacy.html">Privacy policy</a> · Built with AI assistance, disclosed.</p>
+<script>
+document.getElementById("go").onclick=()=>{
+  const i=+income.value,e=i*+ess.value/100,s=i*+sav.value/100,f=i-e-s;
+  out.textContent=`Essentials: ${e.toFixed(2)}\nSavings: ${s.toFixed(2)}\nFun / flexible: ${f.toFixed(2)}`+(f<0?"\nWarning: plan exceeds income.":"");
+};
+</script></body></html>
